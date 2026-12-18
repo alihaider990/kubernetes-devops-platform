@@ -43,12 +43,17 @@ flowchart TD
 - Persistent storage using PV and PVC.
 - Database credentials managed through Kubernetes Secrets.
 - Application and database connectivity verification.
+- Nginx readiness and liveness HTTP health probes.
+- Kubernetes health monitoring and automatic container recovery configuaration.
 
 ## Repository Structure
+
 
 ```text
 kubernetes-devops-platform/
 ├── kubernetes/
+│   ├── nginx/
+│   │   └── deployment.yaml
 │   └── postgresql/
 │       ├── deployment.yaml
 │       ├── service.yaml
@@ -58,7 +63,6 @@ kubernetes-devops-platform/
 ├── .gitignore
 └── README.md
 ```
-
 ## Verification
 
 Check cluster nodes:
