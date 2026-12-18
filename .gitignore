@@ -1,0 +1,20 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+secrets/
+*.secret.yaml
+
+# SSH and private keys
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Kubernetes local configuration
+.kube/
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
