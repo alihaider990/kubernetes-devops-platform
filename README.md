@@ -37,6 +37,8 @@ flowchart TD
 
 ## Current Implementations
 
+
+
 - Kubernetes single-node cluster setup.
 - Nginx deployment exposed through NodePort.
 - PostgreSQL deployment.
@@ -44,16 +46,21 @@ flowchart TD
 - Database credentials managed through Kubernetes Secrets.
 - Application and database connectivity verification.
 - Nginx readiness and liveness HTTP health probes.
-- Kubernetes health monitoring and automatic container recovery configuaration.
+- Kubernetes health monitoring and automatic container recovery configuration.
+- CPU and memory requests and limits for Nginx.
+- Metrics Server for live Node and Pod CPU/memory monitoring.
+- Kubernetes Metrics API integration.
+- Lab-only kubelet TLS verification workaround for Metrics Server.
 
 ## Repository Structure
-
 
 ```text
 kubernetes-devops-platform/
 ├── kubernetes/
 │   ├── nginx/
 │   │   └── deployment.yaml
+│   ├── metrics-server/
+│   │   └── components.yaml
 │   └── postgresql/
 │       ├── deployment.yaml
 │       ├── service.yaml
@@ -115,6 +122,7 @@ kubectl get deployment postgres
 - GitHub Actions CI/CD.
 - Argo CD GitOps.
 - Backup and disaster recovery.
+- Kubernetes health probes and resource management.
 
 ## Author
 
