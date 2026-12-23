@@ -18,3 +18,13 @@ id_ed25519
 *.log
 *.tmp
 .DS_Store
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+# Editor temporary files
+*.swp
+*.save
