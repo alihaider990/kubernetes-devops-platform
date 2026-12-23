@@ -51,6 +51,14 @@ flowchart TD
 - Metrics Server for live Node and Pod CPU/memory monitoring.
 - Kubernetes Metrics API integration.
 - Lab-only kubelet TLS verification workaround for Metrics Server.
+- Terraform Kubernetes provider integration.
+- Modular Terraform infrastructure using reusable child modules.
+- Nginx Deployment and ClusterIP Service managed through Terraform.
+- PostgreSQL Deployment and NodePort Service managed through Terraform.
+- PersistentVolume and PersistentVolumeClaim managed through Terraform.
+- Root Terraform module orchestrating Nginx and PostgreSQL modules.
+- Terraform outputs for deployment, service, PV and PVC names.
+- Helm chart created for Nginx application deployment.
 
 ## Repository Structure
 
@@ -70,6 +78,47 @@ kubernetes-devops-platform/
 ├── .gitignore
 └── README.md
 ```
+
+## Terraform Infrastructure
+
+Terraform configuration is organized using reusable modules.
+
+### Module Structure
+
+```text
+terraform/
+├── main.tf
+├── providers.tf
+├── outputs.tf
+├── .terraform.lock.hcl
+└── modules/
+    ├── nginx/
+    │   ├── main.tf
+    │   ├── variables.tf
+    │   └── outputs.tf
+    └── postgresql/
+        ├── main.tf
+        ├── variables.tf
+        └── outputs.tf
+
+```
+
+
+Closing backticks ke baad aur `## Verification` se pehle ye add karo:
+
+````markdown
+### Terraform Commands
+```
+```bash
+cd terraform
+terraform init
+terraform fmt -recursive
+terraform validate
+terraform plan
+terraform state list
+terraform output
+```
+
 ## Verification
 
 Check cluster nodes:
