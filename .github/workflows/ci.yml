@@ -61,3 +61,32 @@ jobs:
 
       - name: Helm Template Validation
         run: helm template nginx-ci kubernetes/nginx-chart --namespace default
+
+  deploy:
+    name: Deploy NGINX to Kubernetes
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: self-hosted
+    timeout-minutes: 10
+
+    env:
+      KUBECONFIG: /home/gha-runner/.kube/config
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy NGINX using Helm
+        run: |
+          helm upgrade --install nginx-cd kubernetes/nginx-chart \
+            --namespace cd-nginx \
+            --wait \
+            --timeout 5m
+
+      - name: Verify Kubernetes Deployment
+        run: |
+          for deployment in $(kubectl get deployments -n cd-nginx -o name); do
+            kubectl rollout status "$deployment" -n cd-nginx --timeout=180s
+          done
+
+          kubectl get deployments,services,pods -n cd-nginx
