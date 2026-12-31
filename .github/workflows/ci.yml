@@ -11,13 +11,14 @@ on:
 
 jobs:
   validate:
-    name: Validate Kubernetes and Terraform
+    name: Validate Terraform, Kubernetes and Helm
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Terraform validation
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
@@ -29,3 +30,34 @@ jobs:
 
       - name: Terraform Validation
         run: terraform -chdir=terraform validate
+
+      # Kubernetes manifest validation
+      - name: Setup Kubeconform
+        run: |
+          curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz -o /tmp/kubeconform.tar.gz
+          tar -xzf /tmp/kubeconform.tar.gz -C /tmp
+          sudo install /tmp/kubeconform /usr/local/bin/kubeconform
+
+      - name: Kubernetes YAML Validation
+        run: |
+          kubeconform \
+            -strict \
+            -summary \
+            -kubernetes-version 1.37.0 \
+            kubernetes/postgresql/storage.yaml \
+            kubernetes/postgresql/service.yaml \
+            kubernetes/postgresql/deployment.yaml \
+            kubernetes/nginx/deployment.yaml \
+            kubernetes/metrics-server/components.yaml
+
+      # Helm validation
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v4.3.0
+
+      - name: Helm Chart Lint
+        run: helm lint kubernetes/nginx-chart
+
+      - name: Helm Template Validation
+        run: helm template nginx-ci kubernetes/nginx-chart --namespace default
