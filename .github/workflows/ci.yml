@@ -85,8 +85,27 @@ jobs:
 
       - name: Verify Kubernetes Deployment
         run: |
-          for deployment in $(kubectl get deployments -n cd-nginx -o name); do
-            kubectl rollout status "$deployment" -n cd-nginx --timeout=180s
-          done
+          kubectl rollout status deployment/nginx-cd-nginx-chart \
+            -n cd-nginx --timeout=180s
 
           kubectl get deployments,services,pods -n cd-nginx
+
+      - name: NGINX HTTP Smoke Test
+        run: |
+          kubectl port-forward -n cd-nginx \
+            service/nginx-cd-nginx-chart 18080:80 \
+            >/tmp/nginx-port-forward.log 2>&1 &
+
+          PF_PID=$!
+          trap 'kill $PF_PID 2>/dev/null || true' EXIT
+
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:18080/ -o /tmp/nginx-response.html; then
+              echo "NGINX HTTP response received successfully"
+              break
+            fi
+            sleep 2
+          done
+
+          test -s /tmp/nginx-response.html
+          grep -qi "nginx" /tmp/nginx-response.html
